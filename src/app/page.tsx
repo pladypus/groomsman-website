@@ -2,10 +2,10 @@ import Link from "next/link";
 
 const GROOMSMEN = [
   { name: "John", href: "/best-man-of-the-eternal-jar" },
-  { name: "Nick", href: "/groomsman-of-the-silver-chain" },
+  { name: "Nick K", href: "/groomsman-of-the-silver-chain" },
   { name: "Kevin", href: "/the-legendary-milf-hunter-groomsman" },
   { name: "David", href: "/groomsman-of-the-curfew-decree" },
-  { name: "Nick", href: "/ultimate-purple-groomsman" },
+  { name: "Nick M", href: "/ultimate-purple-groomsman" },
   { name: "Zach", href: "/groomsman-of-the-crimson-tide" },
   { name: "Shane", href: "/blue-eyes-white-groomsman" },
 ];

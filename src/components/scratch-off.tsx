@@ -29,6 +29,14 @@ const COLORS = [
   "#ffaa55",
 ];
 
+// Backing-store pixels per design unit. Both canvases draw in fixed design
+// units (`width` x `height`) and CSS stretches them to fit the layout, so
+// scratch progress survives resizing and rotating the device.
+const RESOLUTION = 2;
+
+// How often (ms) to sample the overlay for scratch progress while drawing.
+const REVEAL_CHECK_INTERVAL = 100;
+
 const drawStar = (
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -48,21 +56,39 @@ const drawStar = (
   ctx.fill();
 };
 
-const getMousePosition = (
+const setupCanvas = (
+  canvas: HTMLCanvasElement,
+  width: number,
+  height: number,
+) => {
+  canvas.width = width * RESOLUTION;
+  canvas.height = height * RESOLUTION;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  ctx?.setTransform(RESOLUTION, 0, 0, RESOLUTION, 0, 0);
+  return ctx;
+};
+
+// Maps a pointer to design units, whatever size the canvas is displayed at.
+const getPointerPosition = (
   canvas: HTMLCanvasElement | null,
   event: MouseEvent | TouchEvent,
+  width: number,
+  height: number,
 ) => {
   if (!canvas) return { x: 0, y: 0 };
   const rect = canvas.getBoundingClientRect();
-  if ("clientX" in event) {
-    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
-  }
+  const point = "clientX" in event ? event : event.touches[0];
   return {
-    x: event.touches[0].clientX - rect.left,
-    y: event.touches[0].clientY - rect.top,
+    x: ((point.clientX - rect.left) / rect.width) * width,
+    y: ((point.clientY - rect.top) / rect.height) * height,
   };
 };
 
+/**
+ * A scratch-off overlay that fills its container's width and keeps the
+ * `width` / `height` aspect ratio. `width`, `height` and `brushSize` are
+ * design units, not CSS pixels.
+ */
 export const ScratchCard: FC<{
   width?: number;
   height?: number;
@@ -87,6 +113,7 @@ export const ScratchCard: FC<{
   const isDrawingRef = useRef<boolean>(false);
   const lastPositionRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const autoRevealedRef = useRef<boolean>(false);
+  const lastRevealCheckRef = useRef<number>(0);
   const [canvasLoaded, setCanvasLoaded] = useState<boolean>(false);
   const particlesRef = useRef<Particle[]>([]);
   const animFrameRef = useRef<number>(0);
@@ -121,13 +148,11 @@ export const ScratchCard: FC<{
   useEffect(() => {
     const sc = sparkCanvasRef.current;
     if (!sc) return;
-    sc.width = width;
-    sc.height = height;
-    const ctx = sc.getContext("2d");
+    const ctx = setupCanvas(sc, width, height);
     if (!ctx) return;
     let t = 0;
 
-    // Ambient ambient idle sparks
+    // Ambient idle sparks
     const ambientTimer = setInterval(() => {
       if (!autoRevealedRef.current) {
         spawnParticle(Math.random() * width, Math.random() * height);
@@ -149,7 +174,8 @@ export const ScratchCard: FC<{
         ctx.globalAlpha = p.life * twinkle;
         ctx.fillStyle = p.color;
         ctx.shadowColor = p.color;
-        ctx.shadowBlur = p.r * 5;
+        // Shadow blur ignores the transform, so scale it by hand
+        ctx.shadowBlur = p.r * 5 * RESOLUTION;
         drawStar(ctx, p.x, p.y, p.r);
         ctx.restore();
         alive.push(p);
@@ -165,25 +191,29 @@ export const ScratchCard: FC<{
     };
   }, [width, height, spawnParticle]);
 
-  // --- Original ScratchCard logic (unchanged) ---
+  // --- Scratch logic ---
 
-  const startDrawing = useCallback((event: MouseEvent | TouchEvent) => {
-    if ("touches" in event && event.touches.length > 1) return;
-    // const ctx = canvasRef.current?.getContext("2d");
-    // const imageData = ctx?.getImageData(0, 0, width, height);
-    // const pct = getClearedCanvasPercentage(imageData?.data, width, height);
-    // if (pct < finishPercent) {
-    //   event.preventDefault();
-    // }
-    isDrawingRef.current = true;
-    lastPositionRef.current = getMousePosition(canvasRef.current, event);
-  }, []);
+  const startDrawing = useCallback(
+    (event: MouseEvent | TouchEvent) => {
+      if ("touches" in event && event.touches.length > 1) return;
+      isDrawingRef.current = true;
+      lastPositionRef.current = getPointerPosition(
+        canvasRef.current,
+        event,
+        width,
+        height,
+      );
+    },
+    [width, height],
+  );
 
   const checkReveal = useCallback(
     (ctx: CanvasRenderingContext2D) => {
-      const imageData = ctx.getImageData(0, 0, width, height);
-      const pct = getClearedCanvasPercentage(imageData.data, width, height);
-      if (pct >= finishPercent && !autoRevealedRef.current) {
+      if (autoRevealedRef.current) return;
+      const { canvas } = ctx;
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const pct = getClearedCanvasPercentage(imageData.data);
+      if (pct >= finishPercent) {
         autoRevealedRef.current = true;
         ctx.clearRect(0, 0, width, height);
         // 🎉 Celebratory burst from center
@@ -206,7 +236,12 @@ export const ScratchCard: FC<{
       }
       event.preventDefault();
       const ctx = canvasRef.current.getContext("2d");
-      const newPosition = getMousePosition(canvasRef.current, event);
+      const newPosition = getPointerPosition(
+        canvasRef.current,
+        event,
+        width,
+        height,
+      );
       if (ctx) {
         ctx.globalCompositeOperation = "destination-out";
         ctx.lineWidth = brushSize;
@@ -222,22 +257,29 @@ export const ScratchCard: FC<{
           spawnParticle(newPosition.x, newPosition.y);
         }
 
-        checkReveal(ctx);
+        // Reading back the whole overlay is costly, so throttle it
+        const now = performance.now();
+        if (now - lastRevealCheckRef.current >= REVEAL_CHECK_INTERVAL) {
+          lastRevealCheckRef.current = now;
+          checkReveal(ctx);
+        }
       }
     },
-    [brushSize, checkReveal, spawnParticle],
+    [brushSize, checkReveal, spawnParticle, width, height],
   );
 
   const stopDrawing = useCallback(() => {
+    if (!isDrawingRef.current) return;
     isDrawingRef.current = false;
-  }, []);
+    // Catch the strokes the throttle skipped
+    const ctx = canvasRef.current?.getContext("2d");
+    if (ctx) checkReveal(ctx);
+  }, [checkReveal]);
 
   useEffect(() => {
     if (!canvasRef.current) return () => {};
     const canvas = canvasRef.current;
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
+    const ctx = setupCanvas(canvas, width, height);
     if (ctx) {
       if (image) {
         const bg = new Image();
@@ -274,39 +316,26 @@ export const ScratchCard: FC<{
   }, [startDrawing, draw, stopDrawing, image, color, width, height]);
 
   return (
-    <div className="relative" style={{ width, height }}>
-      {/* Sparkle layer — sits behind everything */}
+    <div
+      className="relative w-full select-none"
+      style={{ aspectRatio: `${width} / ${height}` }}
+    >
+      {canvasLoaded && <div className="absolute inset-0">{children}</div>}
+      {/* Sparkle layer — beneath the overlay, shows through scratched areas */}
       <canvas
         ref={sparkCanvasRef}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          zIndex: 998,
-          pointerEvents: "none",
-        }}
+        className="pointer-events-none absolute inset-0 z-10 size-full"
       />
       {/* Scratch overlay — on top */}
-      <div style={{ position: "absolute", zIndex: 999, width, height }}>
-        <canvas ref={canvasRef} />
-      </div>
-      {canvasLoaded && (
-        <div style={{ position: "relative", width, height }}>{children}</div>
-      )}
+      <canvas ref={canvasRef} className="absolute inset-0 z-20 size-full" />
     </div>
   );
 };
 
-const getClearedCanvasPercentage = (
-  pixels: ImageDataArray | undefined,
-  width: number,
-  height: number,
-) => {
-  if (!pixels) return 0;
+const getClearedCanvasPercentage = (pixels: ImageDataArray) => {
   let transparentPixels = 0;
-  for (let i = 0; i < pixels.length; i += 4) {
-    if (pixels[i + 3] === 0) transparentPixels++;
+  for (let i = 3; i < pixels.length; i += 4) {
+    if (pixels[i] === 0) transparentPixels++;
   }
-  const pct = (transparentPixels / (width * height)) * 100;
-  return pct;
+  return (transparentPixels / (pixels.length / 4)) * 100;
 };

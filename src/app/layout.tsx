@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "War Council Collection",
-  description: "War Council Collection Cards",
+  title: "Booster Pack: Wedding Edition",
+  description:
+    "Scratch off your card to reveal your place in the wedding party",
 };
 
 export default function RootLayout({

@@ -26,14 +26,15 @@ const GROOMSMEN = [
 
 // Foil hues are handed out in shelf order and have nothing to do with what's
 // inside, so a pack's colour can't hint at the card.
-const FOIL_HUES = [330, 200, 50, 275, 20, 150, 235];
+const FOIL_HUES = [330, 200, 66, 275, 20, 150, 235];
+const DOT_SIZES = [5, 4, 6, 4.5, 5.5, 4, 6];
 
 // Packs are shelved alphabetically, so their order means nothing either.
 const SHELF = GROOMSMEN.toSorted((a, b) => a.name.localeCompare(b.name));
 
 // Small per-pack differences so the box looks stocked, not copy-pasted.
 const BURST_TURNS = [0, 9, 4, 14, 18, 6, 11];
-const TILTS = [-4, 3, -2.5, 4, -3.5, 2.5, -5];
+const TILTS = [-2.5, 2, -1.5, 2.5, -2, 1.5, -3];
 const SPARKLES = [
   [66, 12, 30, 20],
   [28, 14, 72, 22],
@@ -64,6 +65,61 @@ const GOLD = "#ffc21a";
 // The bit of the left ring that crosses over the right one, so they interlock.
 const OVERLAP = "M 44.4 37.6 A 17 17 0 0 1 53.93 44.25";
 
+const Rings = () => (
+  <g fill="none">
+    <circle cx="40" cy="54" r="17" stroke={INK} strokeWidth="9" />
+    <circle cx="40" cy="54" r="17" stroke={GOLD} strokeWidth="4.5" />
+    <circle cx="60" cy="54" r="17" stroke={INK} strokeWidth="9" />
+    <circle cx="60" cy="54" r="17" stroke={GOLD} strokeWidth="4.5" />
+    <path d={OVERLAP} stroke={INK} strokeWidth="9" />
+    <path d={OVERLAP} stroke={GOLD} strokeWidth="4.5" />
+  </g>
+);
+
+const Glass = ({ x, turn }: { x: number; turn: number }) => (
+  <g transform={`translate(${x} 52) rotate(${turn})`}>
+    <path d="M -8 -20 L 8 -20 L 6 2 Q 0 7 -6 2 Z" />
+    <path d="M 0 5 L 0 18 M -7 19 L 7 19" fill="none" />
+  </g>
+);
+
+// One neutral wedding icon per pack, handed out in shelf order like the hues.
+const ICONS = [
+  <Rings key="rings" />,
+  <g key="cake">
+    <rect x="31" y="60" width="38" height="13" rx="2" />
+    <rect x="36" y="48" width="28" height="12" rx="2" />
+    <rect x="41" y="37" width="18" height="11" rx="2" />
+    <path d="M 50 37 L 50 29" fill="none" />
+    <circle cx="50" cy="27" r="3" fill={INK} stroke="none" />
+  </g>,
+  <g key="glasses">
+    <Glass x={41} turn={-14} />
+    <Glass x={59} turn={14} />
+  </g>,
+  <path
+    key="heart"
+    d="M 50 74 C 24 58 27 34 41 34 C 46 34 50 38 50 43 C 50 38 54 34 59 34 C 73 34 76 58 50 74 Z"
+  />,
+  <g key="bowtie">
+    <path d="M 46 54 L 27 41 L 27 67 Z" />
+    <path d="M 54 54 L 73 41 L 73 67 Z" />
+    <rect x="44" y="47" width="12" height="14" rx="3" />
+  </g>,
+  <g key="gem">
+    <path d="M 34 45 L 42 35 L 58 35 L 66 45 L 50 70 Z" />
+    <path
+      d="M 34 45 L 66 45 M 42 35 L 46 45 L 50 70 L 54 45 L 58 35"
+      fill="none"
+    />
+  </g>,
+  <g key="bell">
+    <path d="M 50 32 C 39 32 37 43 37 52 L 32 63 L 68 63 L 63 52 C 63 43 61 32 50 32 Z" />
+    <circle cx="50" cy="67" r="4.5" />
+    <path d="M 50 32 L 50 27" fill="none" />
+  </g>,
+];
+
 const Emblem = ({ index }: { index: number }) => (
   <svg
     aria-hidden="true"
@@ -79,12 +135,15 @@ const Emblem = ({ index }: { index: number }) => (
       strokeWidth="2.5"
       strokeLinejoin="round"
     />
-    <circle cx="40" cy="54" r="17" stroke={INK} strokeWidth="9" />
-    <circle cx="40" cy="54" r="17" stroke={GOLD} strokeWidth="4.5" />
-    <circle cx="60" cy="54" r="17" stroke={INK} strokeWidth="9" />
-    <circle cx="60" cy="54" r="17" stroke={GOLD} strokeWidth="4.5" />
-    <path d={OVERLAP} stroke={INK} strokeWidth="9" />
-    <path d={OVERLAP} stroke={GOLD} strokeWidth="4.5" />
+    <g
+      fill={GOLD}
+      stroke={INK}
+      strokeWidth="4"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      {ICONS[index]}
+    </g>
     <path
       d={sparkle(SPARKLES[index][0], SPARKLES[index][1] + 8, 8.2)}
       fill={INK}
@@ -109,17 +168,17 @@ const BoosterPack = ({ name, href, index }: PackProps) => {
           "--h": FOIL_HUES[index],
           "--i": index,
           "--tilt": `${TILTS[index]}deg`,
+          "--dots": `${DOT_SIZES[index]}px`,
         } as CSSProperties
       }
     >
       <span className="pack" aria-hidden="true">
         <span className="pack-crimp pack-crimp-top" />
         <span className="pack-brand">
-          <span className="pack-set">Wedding Edition</span>
+          <span className="pack-set">1 card inside</span>
         </span>
         <Emblem index={index} />
         <span className="pack-name">{name}</span>
-        <span className="pack-foot">1 card · Series I</span>
         <span className="pack-crimp pack-crimp-bottom" />
       </span>
     </Link>
@@ -129,6 +188,7 @@ const BoosterPack = ({ name, href, index }: PackProps) => {
 const OpenedPack = () => (
   <li className="pack-slot">
     <div className="pack-opened">
+      <span className="pack-flap" aria-hidden="true" />
       <div className="pack pack-empty">
         <span className="pack-brand">
           <span className="pack-set">The Groom</span>
@@ -176,7 +236,8 @@ const GroomsmanHand = () => {
             <span>Booster display</span>
             <span className="box-lid-code">7 sealed + 1 opened</span>
           </div>
-          <ul className="box-tray">
+          {/* biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is removed. */}
+          <ul className="box-tray" role="list">
             {SHELF.map(({ name, href }, index) => (
               <li key={href} className="pack-slot">
                 <BoosterPack name={name} href={href} index={index} />

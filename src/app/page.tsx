@@ -152,9 +152,6 @@ const BoosterPack = ({ name, href, index }: PackProps) => {
     >
       <span className="pack" aria-hidden="true">
         <span className="pack-crimp pack-crimp-top" />
-        <span className="pack-brand">
-          <span className="pack-set">1 card inside</span>
-        </span>
         <Emblem index={index} />
         <span className="pack-name">{name}</span>
         <span className="pack-crimp pack-crimp-bottom" />
@@ -205,7 +202,7 @@ const GroomsmanHand = () => {
           <ol className="shelf-steps">
             <li>Find your name</li>
             <li>Rip it open</li>
-            <li>Scratch it off</li>
+            <li>Flip it over</li>
           </ol>
         </header>
 
@@ -227,7 +224,7 @@ const GroomsmanHand = () => {
             <OpenedPack />
           </ul>
           <p className="box-front">
-            <span>1 card per pack · Pull rate: 100% groomsman</span>{" "}
+            <span>Pull rate: 100% groomsman</span>{" "}
             <span className="box-front-tail">Not for resale</span>
           </p>
         </section>

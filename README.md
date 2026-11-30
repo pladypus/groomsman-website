@@ -1,21 +1,24 @@
 # Booster Pack: Wedding Edition
 
 A small Next.js site for asking the groomsmen. Each one gets a link to their own
-page with a Yu-Gi-Oh!-style card hidden under a scratch-off layer. Scratching
-away about 60% of it reveals the card, and sparkles fly as you scratch.
+page that deals out a pack: four joke commons to swipe away, then their own
+Yu-Gi-Oh!-style card at the back as the ultra rare, face down until tapped.
 
 ## Layout
 
-| Path                              | What it is                                                   |
-| --------------------------------- | ------------------------------------------------------------ |
-| `src/app/groomsmen.ts`            | Everyone with a pack: their name and card page               |
-| `src/app/page.tsx`                | Home page ("See My Hand"): a display box of booster packs    |
-| `src/app/pack-link.tsx`           | Rips a pack open when tapped, then opens its card page       |
-| `src/app/[imageId]/page.tsx`      | One card's page, where the card back is scratched off        |
-| `src/components/card-back-art.ts` | The card back from the ripped pack, drawn as the scratch-off |
-| `src/components/yugioh-card.tsx`  | Shows `public/<imageId>.jpeg` under the scratch-off          |
-| `src/components/scratch-off.tsx`  | Canvas scratch-off with the sparkle effect                   |
-| `public/*.jpeg`                   | Card images, 300×438, named after their slug                 |
+| Path                              | What it is                                                 |
+| --------------------------------- | ---------------------------------------------------------- |
+| `src/app/groomsmen.ts`            | Everyone with a pack: their name and card page             |
+| `src/app/page.tsx`                | Home page ("See My Hand"): a display box of booster packs  |
+| `src/app/pack-link.tsx`           | Rips a pack open when tapped, then opens its card page     |
+| `src/app/[imageId]/page.tsx`      | One card's page, where the card is flipped face up         |
+| `src/components/card-back-art.ts` | The card back from the ripped pack, shown before the flip  |
+| `src/components/yugioh-card.tsx`  | Shows `public/<imageId>.jpeg` on the face of the flip card |
+| `src/components/flip-card.tsx`    | Tap-to-flip card with a 3D turn                            |
+| `src/components/pack-reveal.tsx`  | The swipeable stack: commons first, the ultra rare last    |
+| `src/components/filler-cards.ts`  | The pool of commons, and which four each pack gets         |
+| `src/components/filler-card.tsx`  | Draws a common in HTML and CSS                             |
+| `public/*.jpeg`                   | Card images, 300×438, named after their slug               |
 
 ## Adding a card
 

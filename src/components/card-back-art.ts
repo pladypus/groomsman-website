@@ -1,7 +1,7 @@
 // The card back that rises out of a ripped pack (see .pack-cardback in
-// globals.css), drawn at the card's 300 x 438 design size for the scratch
-// overlay, so the card pulled from the pack is the one scratched. It is drawn
-// onto a canvas, where web fonts can't load, so it has no text.
+// globals.css), drawn at the card's 300 x 438 design size for the back of the
+// flip card, so the card pulled from the pack is the one flipped. It is shown
+// as an image, where web fonts can't load, so it has no text.
 
 const INK = "#140f33";
 const GOLD = "#ffd23f";

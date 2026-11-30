@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ViewTransition } from "react";
 import { CARD_BACK_OVERLAY } from "~/components/card-back-art";
+import { pickFillers } from "~/components/filler-cards";
+import { PackReveal } from "~/components/pack-reveal";
 import YugiohCard from "~/components/yugioh-card";
 import { fontVariables } from "../fonts";
 import { findGroomsman, GROOMSMEN } from "../groomsmen";
@@ -29,27 +30,11 @@ const GroomsmenPage = async ({
         <p className="pull-sub">Will you be my&hellip;</p>
       </header>
 
-      {/*
-        As wide as the screen allows, capped at 28rem, and shrunk so the
-        whole card fits with the text on short screens (300 / 438 is the
-        card's aspect ratio). Never smaller than 14rem.
-      */}
-      {/* Shares its name with the card that rises out of this pack on the
-          shelf, so that card grows into the scratch card */}
-      <ViewTransition name={`card-${imageId}`} share="morph" default="none">
-        <div className="pull-frame w-[min(100%,28rem,max(14rem,calc((100dvh-var(--text-space))*300/438)))] [--text-space:18.5rem] sm:[--text-space:19rem]">
-          {/* The card back also sits behind the scratch canvas, so it shows
-              before the canvas has drawn */}
-          <div
-            className="overflow-hidden rounded-[0.6rem] bg-cover"
-            style={{ backgroundImage: `url("${CARD_BACK_OVERLAY}")` }}
-          >
-            <YugiohCard overlay={CARD_BACK_OVERLAY} />
-          </div>
-        </div>
-      </ViewTransition>
-
-      <p className="pull-cta">Scratch it off to reveal your fate</p>
+      <PackReveal
+        imageId={imageId}
+        fillers={pickFillers(imageId)}
+        hit={<YugiohCard back={CARD_BACK_OVERLAY} />}
+      />
     </main>
   );
 };

@@ -19,7 +19,8 @@ const GroomsmenPage = async ({
       className={`${fontVariables} shelf-bg relative flex min-h-dvh flex-col items-center justify-center gap-3 overflow-hidden px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center text-white sm:gap-4 sm:py-8`}
     >
       <nav className="w-full max-w-xl text-left">
-        <Link href="/" className="pull-back">
+        {/* The shelf scrolls to the card's pack itself (see PackLink) */}
+        <Link href="/" className="pull-back" scroll={false}>
           <span aria-hidden="true">←</span> Back to the shelf
         </Link>
       </nav>

@@ -3,12 +3,14 @@ import {
   type FC,
   type PointerEvent,
   type ReactNode,
+  useEffect,
   useRef,
   useState,
   ViewTransition,
 } from "react";
 import { FillerCard } from "./filler-card";
 import type { Filler } from "./filler-cards";
+import { rememberPull } from "./last-pull";
 
 // How long a swiped card takes to fly off, matching .pack-card's transition
 const FLING_MS = 320;
@@ -48,6 +50,9 @@ export const PackReveal: FC<{
   const dragRef = useRef<Drag | null>(null);
   // A drag ends with a click; this stops that click from also swiping
   const draggedRef = useRef(false);
+
+  // Lets the shelf put this card back in its pack when you go back
+  useEffect(() => rememberPull(imageId), [imageId]);
 
   const total = fillers.length + 1;
   const onHit = top === fillers.length;

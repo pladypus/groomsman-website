@@ -2,17 +2,17 @@ import YugiohCard from "~/components/yugioh-card";
 
 const GroomsmenPage = () => {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-3 px-4 py-6 text-center sm:gap-4 sm:py-10">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-3 px-2 py-5 text-center sm:gap-4 sm:px-4 sm:py-10">
       <h1 className="text-balance text-2xl font-bold sm:text-4xl">
         Bitch you knew this was coming
       </h1>
       <p className="sm:text-lg">Will you be my...</p>
       {/*
         As wide as the screen allows, capped at 28rem, and shrunk so the
-        whole card fits under the text on short screens (300 / 438 is the
+        whole card fits with the text on short screens (300 / 438 is the
         card's aspect ratio). Never smaller than 14rem.
       */}
-      <div className="w-[min(100%,28rem,max(14rem,calc((100dvh-16rem)*300/438)))] rounded-xl bg-slate-500 p-3 shadow-lg sm:p-6">
+      <div className="w-[min(100%,28rem,max(14rem,calc((100dvh-var(--text-space))*300/438)))] rounded-lg bg-slate-500 p-1.5 shadow-lg [--text-space:13rem] sm:rounded-xl sm:p-6 sm:[--text-space:16rem]">
         <YugiohCard />
       </div>
       <p className="sm:text-lg">Scratch off above to reveal your fate</p>

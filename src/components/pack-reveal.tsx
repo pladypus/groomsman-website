@@ -154,7 +154,6 @@ export const PackReveal: FC<{
         <div
           className="pull-frame w-[min(100%,28rem,max(14rem,calc((100dvh-var(--text-space))*300/438)))] [--text-space:18.5rem] sm:[--text-space:19rem]"
           data-hit={onHit || undefined}
-          data-revealed={revealed || undefined}
         >
           <div className="pack-stack">
             {/* The ultra rare, at the back of the pack */}

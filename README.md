@@ -14,7 +14,7 @@ Yu-Gi-Oh!-style card at the back as the ultra rare, face down until tapped.
 | `src/app/[imageId]/page.tsx`      | One card's page, where the card is flipped face up           |
 | `src/components/card-back-art.ts` | The card back from the ripped pack, shown before the flip    |
 | `src/components/yugioh-card.tsx`  | Shows `public/<imageId>.jpeg` on the face of the flip card   |
-| `src/components/flip-card.tsx`    | Tap-to-flip card with a 3D turn and a shine as it lands      |
+| `src/components/flip-card.tsx`    | Tap-to-flip card with a 3D turn                              |
 | `src/components/pack-reveal.tsx`  | The swipeable stack: commons first, the ultra rare last      |
 | `src/components/filler-cards.ts`  | The pool of commons, and which four each pack gets           |
 | `src/components/filler-card.tsx`  | Draws a common in HTML and CSS                               |

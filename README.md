@@ -6,23 +6,24 @@ away about 60% of it reveals the card, and sparkles fly as you scratch.
 
 ## Layout
 
-| Path                             | What it is                                                    |
-| -------------------------------- | ------------------------------------------------------------- |
-| `src/app/page.tsx`               | Home page ("See My Hand") that links to every card            |
-| `src/app/[imageId]/page.tsx`     | One card's page; `generateStaticParams` lists every card slug |
-| `src/components/yugioh-card.tsx` | Shows `public/<imageId>.jpeg` under the scratch-off           |
-| `src/components/scratch-off.tsx` | Canvas scratch-off with the sparkle effect                    |
-| `public/*.jpeg`                  | Card images, 300×438, named after their slug                  |
+| Path                              | What it is                                                   |
+| --------------------------------- | ------------------------------------------------------------ |
+| `src/app/groomsmen.ts`            | Everyone with a pack: their name and card page               |
+| `src/app/page.tsx`                | Home page ("See My Hand"): a display box of booster packs    |
+| `src/app/pack-link.tsx`           | Rips a pack open when tapped, then opens its card page       |
+| `src/app/[imageId]/page.tsx`      | One card's page, where the card back is scratched off        |
+| `src/components/card-back-art.ts` | The card back from the ripped pack, drawn as the scratch-off |
+| `src/components/yugioh-card.tsx`  | Shows `public/<imageId>.jpeg` under the scratch-off          |
+| `src/components/scratch-off.tsx`  | Canvas scratch-off with the sparkle effect                   |
+| `public/*.jpeg`                   | Card images, 300×438, named after their slug                 |
 
 ## Adding a card
 
 1. Add the image as `public/<slug>.jpeg`.
-2. Add `{ imageId: "<slug>" }` to `generateStaticParams` in
-   `src/app/[imageId]/page.tsx`.
-3. Add `{ name, href: "/<slug>" }` to `GROOMSMEN` in `src/app/page.tsx`.
+2. Add `{ name, href: "/<slug>" }` to `GROOMSMEN` in `src/app/groomsmen.ts`.
 
-The site is statically exported, so a slug missing from `generateStaticParams`
-won't get a page.
+The site is statically exported. The card pages are generated from
+`GROOMSMEN`, so a slug missing from it won't get a page.
 
 ## Development
 

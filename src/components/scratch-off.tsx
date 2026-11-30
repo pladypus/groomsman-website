@@ -216,6 +216,11 @@ export const ScratchCard: FC<{
       if (pct >= finishPercent) {
         autoRevealedRef.current = true;
         ctx.clearRect(0, 0, width, height);
+        // Nothing left to scratch, so let touches through to the page: a
+        // finger can then pan across the card when zoomed in. Set on the
+        // element rather than through state, as a re-render would re-run
+        // the setup effect and redraw the overlay.
+        canvas.style.pointerEvents = "none";
         // 🎉 Celebratory burst from center
         spawnBurst(width / 2, height / 2, 60);
         onComplete();
@@ -326,8 +331,13 @@ export const ScratchCard: FC<{
         ref={sparkCanvasRef}
         className="pointer-events-none absolute inset-0 z-10 size-full"
       />
-      {/* Scratch overlay — on top */}
-      <canvas ref={canvasRef} className="absolute inset-0 z-20 size-full" />
+      {/* Scratch overlay — on top. A finger dragging on it scratches rather
+          than scrolls the page, which the browser knows from the CSS without
+          waiting on the touch handlers. Pinching still zooms. */}
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 z-20 size-full touch-pinch-zoom"
+      />
     </div>
   );
 };

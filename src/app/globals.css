@@ -941,6 +941,153 @@ body {
   }
 }
 
+/* ───────────── Coming back: the card goes back in its pack ───────────── */
+
+/* The card flies back from its page face down and hovers just clear of its
+   pack (that flight is the view transition below), then drops in behind the
+   foil and the pack bounces as it catches it. */
+.pack-link {
+  --return-flight: 560ms;
+  --return-drop: 300ms;
+}
+
+.pack-slot:has(.pack-link[data-returning]) {
+  z-index: 8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The rest of the shelf is already out, so the packs don't deal in again */
+  .box-tray:has(.pack-link[data-returning]) .pack-link {
+    animation: none;
+  }
+
+  .pack-link[data-returning] .pack-cardback {
+    animation: card-drop var(--return-drop) cubic-bezier(0.3, 0, 0.7, 0.2)
+      var(--return-flight) both;
+  }
+
+  /* One glint across the pack once it's caught the card, and none on the
+     others */
+  .pack-link[data-returning] .pack::after {
+    /* foil-sweep holds still for its first 55%, so start it early */
+    animation: foil-sweep 1.2s ease-out
+      calc(var(--return-flight) + var(--return-drop) - 500ms) 1;
+  }
+
+  .box-tray:has(.pack-link[data-returning])
+    .pack-link:not([data-returning])
+    .pack::after {
+    animation: none;
+  }
+
+  .pack-link[data-returning] .pack {
+    animation: pack-catch 420ms cubic-bezier(0.3, 1.5, 0.5, 1)
+      calc(var(--return-flight) + var(--return-drop) - 40ms) both;
+  }
+
+  .pack-link[data-returning][data-no-flight] {
+    --return-flight: 120ms;
+    --return-drop: 520ms;
+  }
+
+  .pack-link[data-returning][data-no-flight] .pack-cardback {
+    animation: card-drop-in var(--return-drop) linear var(--return-flight) both;
+  }
+}
+
+@keyframes card-drop {
+  from {
+    transform: translateY(-136cqi) rotate(-4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Without a flight: fades in just above the pack, then drops the same way */
+@keyframes card-drop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-150cqi) rotate(-8deg) scale(0.9);
+    animation-timing-function: ease-out;
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-136cqi) rotate(-4deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.7, 0.2);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pack-catch {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(3cqi) scale(1.04, 0.96);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+::view-transition-group(.card-return) {
+  z-index: 10;
+  animation-duration: var(--return-flight, 560ms);
+  animation-timing-function: cubic-bezier(0.4, 0, 0.5, 1);
+}
+
+/* Turns face down mid-flight: the page's card spins away, the back spins in */
+::view-transition-old(.card-return),
+::view-transition-new(.card-return) {
+  animation-duration: var(--return-flight, 560ms);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  backface-visibility: hidden;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(.card-return) {
+  animation-name: card-return-out;
+}
+
+::view-transition-new(.card-return) {
+  animation-name: card-return-in;
+}
+
+@keyframes card-return-out {
+  0% {
+    transform: perspective(900px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: perspective(900px) rotateY(90deg) scale(1.12);
+    opacity: 1;
+  }
+  45.1%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes card-return-in {
+  0%,
+  44.9% {
+    opacity: 0;
+  }
+  45% {
+    transform: perspective(900px) rotateY(-90deg) scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(900px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
 /* The card that slides out morphs into the card on its page. */
 /* ───────────── Card page: the card pulled from the pack ───────────── */
 

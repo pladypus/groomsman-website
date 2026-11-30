@@ -264,7 +264,6 @@ body {
   --lip-b: 0.7rem;
   gap: calc(var(--lip-b) + 0.9rem) 0.85rem;
   padding: 1rem 0.75rem var(--lip-b);
-  overflow: hidden;
   border: 3px solid var(--ink);
   border-radius: 8px;
   background:
@@ -765,5 +764,199 @@ body {
   }
   to {
     transform: translateX(-50%) rotate(2deg);
+  }
+}
+
+/* ───────────── Ripping a pack open ───────────── */
+
+/* The card waiting inside every pack, hidden behind the foil until opened. */
+.pack-cardback {
+  position: absolute;
+  top: 18cqi;
+  left: 8%;
+  width: 84%;
+  aspect-ratio: 300 / 438;
+  display: grid;
+  place-items: center;
+  border: 2.2cqi solid #ffd23f;
+  border-radius: 3cqi;
+  background:
+    radial-gradient(circle at 50% 50%, #ffd23f 0 17cqi, transparent 17.5cqi),
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgb(255 255 255 / 0.14) 0deg 8deg,
+      transparent 8deg 16deg
+    ),
+    linear-gradient(160deg, #3b2bd6, #1b0f45);
+  box-shadow: inset 0 0 0 1cqi var(--ink);
+}
+
+.pack-cardback-mark {
+  color: var(--ink);
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-size: 6cqi;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* The crimped strip that tears off. Only drawn while the pack opens. */
+.pack-strip {
+  --crimp: 4.5cqi;
+  position: absolute;
+  inset: 0 0 auto;
+  display: none;
+  height: 17cqi;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.4) 0 1px,
+      rgb(20 15 51 / 0.14) 1px 3px,
+      transparent 3px 4px
+    ),
+    linear-gradient(
+      160deg,
+      hsl(var(--h) 96% 70%),
+      hsl(calc(var(--h) + 22) 94% 60%)
+    );
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top
+    / calc(2 * var(--crimp)) var(--crimp) repeat-x,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--crimp) + 1px)
+    no-repeat;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 13cqi,
+    90% 15.5cqi,
+    80% 12cqi,
+    70% 15cqi,
+    60% 12.5cqi,
+    50% 15.5cqi,
+    40% 12cqi,
+    30% 15cqi,
+    20% 12.5cqi,
+    10% 15.5cqi,
+    0 13cqi
+  );
+  transform-origin: 15% 100%;
+  pointer-events: none;
+}
+
+.pack-link[data-opening] {
+  pointer-events: none;
+}
+
+.pack-slot:has(.pack-link[data-opening]) {
+  z-index: 8;
+}
+
+.pack-link[data-opening] + .pack-cta {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.pack-link[data-opening] .pack-strip {
+  display: block;
+  animation: strip-tear 440ms cubic-bezier(0.5, 0, 0.75, 0) 60ms both;
+}
+
+.pack-link[data-opening] .pack {
+  animation:
+    foil-split 420ms cubic-bezier(0.2, 0.8, 0.3, 1) 120ms both,
+    pack-jolt 300ms ease-out both;
+}
+
+.pack-link[data-opening] .pack-cardback {
+  animation: card-rise 520ms cubic-bezier(0.2, 0.9, 0.3, 1.15) 260ms both;
+}
+
+@keyframes strip-tear {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  25% {
+    transform: translate(-2cqi, -3cqi) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-40cqi, -60cqi) rotate(-50deg);
+    opacity: 0;
+  }
+}
+
+/* The torn edge opens and the foil splits down the middle. */
+@keyframes foil-split {
+  from {
+    clip-path: polygon(
+      0 13cqi,
+      10% 15.5cqi,
+      20% 12.5cqi,
+      30% 15cqi,
+      40% 12cqi,
+      50% 15.5cqi,
+      60% 12.5cqi,
+      70% 15cqi,
+      80% 12cqi,
+      90% 15.5cqi,
+      100% 13cqi,
+      100% 100%,
+      0 100%
+    );
+  }
+  to {
+    clip-path: polygon(
+      0 13cqi,
+      10% 16cqi,
+      20% 15cqi,
+      30% 20cqi,
+      40% 25cqi,
+      50% 38cqi,
+      60% 25cqi,
+      70% 20cqi,
+      80% 15cqi,
+      90% 16cqi,
+      100% 13cqi,
+      100% 100%,
+      0 100%
+    );
+  }
+}
+
+@keyframes pack-jolt {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(2cqi) scale(1.03, 0.98);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes card-rise {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(-74cqi) rotate(-3deg) scale(1.04);
+  }
+}
+
+/* The card that slides out morphs into the card on its page. */
+::view-transition-group(.morph) {
+  animation-duration: 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    /* biome-ignore lint/complexity/noImportantStyles: must beat the morph animation rules. */
+    animation: none !important;
   }
 }

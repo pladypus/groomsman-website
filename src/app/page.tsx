@@ -1,18 +1,6 @@
-import { Anton, Barlow_Condensed } from "next/font/google";
-import Link from "next/link";
 import type { CSSProperties } from "react";
-
-const anton = Anton({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-anton",
-});
-
-const barlow = Barlow_Condensed({
-  weight: ["500", "700", "800"],
-  subsets: ["latin"],
-  variable: "--font-barlow",
-});
+import { fontVariables } from "./fonts";
+import { PackLink } from "./pack-link";
 
 const GROOMSMEN = [
   { name: "John", href: "/best-man-of-the-eternal-jar" },
@@ -159,10 +147,9 @@ type PackProps = { name: string; href: string; index: number };
 
 const BoosterPack = ({ name, href, index }: PackProps) => {
   return (
-    <Link
+    <PackLink
       href={href}
-      className="pack-link"
-      aria-label={`${name}'s pack, rip it open`}
+      label={`${name}'s pack, rip it open`}
       style={
         {
           "--h": FOIL_HUES[index],
@@ -181,7 +168,7 @@ const BoosterPack = ({ name, href, index }: PackProps) => {
         <span className="pack-name">{name}</span>
         <span className="pack-crimp pack-crimp-bottom" />
       </span>
-    </Link>
+    </PackLink>
   );
 };
 
@@ -210,7 +197,7 @@ const OpenedPack = () => (
 const GroomsmanHand = () => {
   return (
     <main
-      className={`${anton.variable} ${barlow.variable} shelf-bg relative flex min-h-dvh flex-1 flex-col items-center overflow-hidden md:justify-center px-4 pt-8 pb-10 text-white sm:px-8 sm:pt-12 lg:py-10`}
+      className={`${fontVariables} shelf-bg relative flex min-h-dvh flex-1 flex-col items-center overflow-hidden md:justify-center px-4 pt-8 pb-10 text-white sm:px-8 sm:pt-12 lg:py-10`}
     >
       <div className="shelf-layout">
         <header className="shelf-header">

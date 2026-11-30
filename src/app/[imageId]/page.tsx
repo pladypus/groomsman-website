@@ -35,21 +35,14 @@ const GroomsmenPage = async ({
         card's aspect ratio). Never smaller than 14rem.
       */}
       {/* Shares its name with the card that rises out of this pack on the
-          shelf, so that card grows into the scratch card */}
+          shelf, so that card grows into this one */}
       <ViewTransition name={`card-${imageId}`} share="morph" default="none">
         <div className="pull-frame w-[min(100%,28rem,max(14rem,calc((100dvh-var(--text-space))*300/438)))] [--text-space:18.5rem] sm:[--text-space:19rem]">
-          {/* The card back also sits behind the scratch canvas, so it shows
-              before the canvas has drawn */}
-          <div
-            className="overflow-hidden rounded-[0.6rem] bg-cover"
-            style={{ backgroundImage: `url("${CARD_BACK_OVERLAY}")` }}
-          >
-            <YugiohCard overlay={CARD_BACK_OVERLAY} />
-          </div>
+          <YugiohCard back={CARD_BACK_OVERLAY} />
         </div>
       </ViewTransition>
 
-      <p className="pull-cta">Scratch it off to reveal your fate</p>
+      <p className="pull-cta">Tap it to reveal your fate</p>
     </main>
   );
 };

@@ -205,7 +205,7 @@ const GroomsmanHand = () => {
           <ol className="shelf-steps">
             <li>Find your name</li>
             <li>Rip it open</li>
-            <li>Scratch it off</li>
+            <li>Flip it over</li>
           </ol>
         </header>
 

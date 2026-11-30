@@ -1,16 +1,7 @@
 import type { CSSProperties } from "react";
 import { fontVariables } from "./fonts";
+import { GROOMSMEN } from "./groomsmen";
 import { PackLink } from "./pack-link";
-
-const GROOMSMEN = [
-  { name: "John", href: "/best-man-of-the-eternal-jar" },
-  { name: "Nick K", href: "/groomsman-of-the-silver-chain" },
-  { name: "Kevin", href: "/the-legendary-milf-hunter-groomsman" },
-  { name: "David", href: "/groomsman-of-the-curfew-decree" },
-  { name: "Nick M", href: "/ultimate-purple-groomsman" },
-  { name: "Zach", href: "/groomsman-of-the-crimson-tide" },
-  { name: "Shane", href: "/blue-eyes-white-groomsman" },
-];
 
 // Foil hues are handed out in shelf order and have nothing to do with what's
 // inside, so a pack's colour can't hint at the card.

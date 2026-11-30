@@ -20,7 +20,12 @@ const useHasFinePointer = () =>
     () => false,
   );
 
-const YugiohCard: FC<{ color?: string }> = ({ color }) => {
+// `overlay` is an image URL to scratch off; without one the overlay is a flat
+// `color`
+const YugiohCard: FC<{ color?: string; overlay?: string }> = ({
+  color,
+  overlay,
+}) => {
   const params = useParams();
   const imageId = params.imageId;
   // Scratching with a mouse is more of a chore than with a finger
@@ -35,6 +40,7 @@ const YugiohCard: FC<{ color?: string }> = ({ color }) => {
       width={WIDTH}
       height={HEIGHT}
       color={color}
+      image={overlay}
     >
       <Image
         src={`/${imageId}.jpeg`}

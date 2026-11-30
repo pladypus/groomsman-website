@@ -948,6 +948,113 @@ body {
 }
 
 /* The card that slides out morphs into the card on its page. */
+/* ───────────── Card page: the card pulled from the pack ───────────── */
+
+.pull-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.35em 0.95em 0.3em;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.pull-back:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.pull-back:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.pull-back:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.pull-name {
+  font-size: 0.85rem;
+}
+
+.pull-title {
+  max-width: 18ch;
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-size: clamp(2rem, 9vw, 3.4rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  background:
+    linear-gradient(
+      100deg,
+      #ff6fcf 0%,
+      #ffd3f1 12%,
+      #5fe6ff 28%,
+      #ffe14d 44%,
+      #ff8a5c 58%,
+      #63ffb4 78%,
+      #c8f6ff 90%,
+      #ff6fcf 100%
+    )
+    0 0 / 100% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink))
+    drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink))
+    drop-shadow(4px 5px 0 var(--ink));
+}
+
+@media (min-width: 640px) {
+  .pull-title {
+    max-width: none;
+  }
+}
+
+.pull-sub {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #eef0ff;
+}
+
+/* A thick yellow frame with an ink outline and a hard offset shadow, like a
+   card in a toploader */
+.pull-frame {
+  position: relative;
+  padding: 0.45rem;
+  border: 3px solid var(--ink);
+  border-radius: 1rem;
+  background: #ffd23f;
+  box-shadow: 6px 7px 0 var(--ink);
+}
+
+.pull-cta {
+  padding: 0.35em 1em 0.3em;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
 ::view-transition-group(.morph) {
   animation-duration: 450ms;
 }

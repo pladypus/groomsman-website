@@ -1,4 +1,4 @@
-# War Council Collection
+# Booster Pack: Wedding Edition
 
 A small Next.js site for asking the groomsmen. Each one gets a link to their own
 page with a Yu-Gi-Oh!-style card hidden under a scratch-off layer. Scratching

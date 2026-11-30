@@ -194,7 +194,7 @@ const GroomsmanHand = () => {
             <span aria-hidden="true">★</span>
           </p>
           <h1 className="shelf-title">
-            See <span>My</span> <span>Hand</span>
+            Pick <span>Your</span> <span>Pack</span>
           </h1>
           <p className="shelf-sub">
             Seven sealed packs, one with your name on it.
@@ -202,7 +202,7 @@ const GroomsmanHand = () => {
           <ol className="shelf-steps">
             <li>Find your name</li>
             <li>Rip it open</li>
-            <li>Flip it over</li>
+            <li>Flip the rare</li>
           </ol>
         </header>
 

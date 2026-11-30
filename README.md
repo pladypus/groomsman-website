@@ -9,7 +9,7 @@ Yu-Gi-Oh!-style card at the back as the ultra rare, face down until tapped.
 | Path                              | What it is                                                 |
 | --------------------------------- | ---------------------------------------------------------- |
 | `src/app/groomsmen.ts`            | Everyone with a pack: their name and card page             |
-| `src/app/page.tsx`                | Home page ("See My Hand"): a display box of booster packs  |
+| `src/app/page.tsx`                | Home page ("Pick Your Pack"): a display box of booster packs|
 | `src/app/pack-link.tsx`           | Rips a pack open, and takes its card back when you return  |
 | `src/app/[imageId]/page.tsx`      | One card's page, where the card is flipped face up         |
 | `src/components/card-back-art.ts` | The card back from the ripped pack, shown before the flip  |

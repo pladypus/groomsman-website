@@ -1,5 +1,12 @@
 "use client";
-import { useRef, useEffect, useCallback, useState, FC, ReactNode } from "react";
+import {
+  type FC,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 interface Particle {
   x: number;
@@ -21,6 +28,40 @@ const COLORS = [
   "#aaffaa",
   "#ffaa55",
 ];
+
+const drawStar = (
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  r: number,
+) => {
+  ctx.beginPath();
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2;
+    ctx.lineTo(x + Math.cos(a) * r * 3, y + Math.sin(a) * r * 3);
+    ctx.lineTo(
+      x + Math.cos(a + Math.PI / 4) * r,
+      y + Math.sin(a + Math.PI / 4) * r,
+    );
+  }
+  ctx.closePath();
+  ctx.fill();
+};
+
+const getMousePosition = (
+  canvas: HTMLCanvasElement | null,
+  event: MouseEvent | TouchEvent,
+) => {
+  if (!canvas) return { x: 0, y: 0 };
+  const rect = canvas.getBoundingClientRect();
+  if ("clientX" in event) {
+    return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+  }
+  return {
+    x: event.touches[0].clientX - rect.left,
+    y: event.touches[0].clientY - rect.top,
+  };
+};
 
 export const ScratchCard: FC<{
   width?: number;
@@ -77,31 +118,13 @@ export const ScratchCard: FC<{
     [spawnParticle],
   );
 
-  const drawStar = (
-    ctx: CanvasRenderingContext2D,
-    x: number,
-    y: number,
-    r: number,
-  ) => {
-    ctx.beginPath();
-    for (let i = 0; i < 4; i++) {
-      const a = (i / 4) * Math.PI * 2;
-      ctx.lineTo(x + Math.cos(a) * r * 3, y + Math.sin(a) * r * 3);
-      ctx.lineTo(
-        x + Math.cos(a + Math.PI / 4) * r,
-        y + Math.sin(a + Math.PI / 4) * r,
-      );
-    }
-    ctx.closePath();
-    ctx.fill();
-  };
-
   useEffect(() => {
     const sc = sparkCanvasRef.current;
     if (!sc) return;
     sc.width = width;
     sc.height = height;
-    const ctx = sc.getContext("2d")!;
+    const ctx = sc.getContext("2d");
+    if (!ctx) return;
     let t = 0;
 
     // Ambient ambient idle sparks
@@ -143,21 +166,6 @@ export const ScratchCard: FC<{
   }, [width, height, spawnParticle]);
 
   // --- Original ScratchCard logic (unchanged) ---
-
-  const getMousePosition = (
-    canvas: HTMLCanvasElement | null,
-    event: MouseEvent | TouchEvent,
-  ) => {
-    if (!canvas) return { x: 0, y: 0 };
-    const rect = canvas.getBoundingClientRect();
-    if ("clientX" in event) {
-      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
-    }
-    return {
-      x: event.touches[0].clientX - rect.left,
-      y: event.touches[0].clientY - rect.top,
-    };
-  };
 
   const startDrawing = useCallback((event: MouseEvent | TouchEvent) => {
     if ("touches" in event && event.touches.length > 1) return;
@@ -263,7 +271,7 @@ export const ScratchCard: FC<{
       canvas.removeEventListener("touchmove", draw);
       canvas.removeEventListener("touchend", stopDrawing);
     };
-  }, [startDrawing, draw, stopDrawing, image, width, height]);
+  }, [startDrawing, draw, stopDrawing, image, color, width, height]);
 
   return (
     <div className="relative" style={{ width, height }}>

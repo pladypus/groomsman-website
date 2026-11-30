@@ -20,5 +20,9 @@ export const generateStaticParams = async () => {
     { imageId: "best-man-of-the-eternal-jar" },
     { imageId: "groomsman-of-the-silver-chain" },
     { imageId: "the-legendary-milf-hunter-groomsman" },
+    { imageId: "groomsman-of-the-curfew-decree" },
+    { imageId: "ultimate-purple-groomsman" },
+    { imageId: "groomsman-of-the-crimson-tide" },
+    { imageId: "blue-eyes-white-groomsman" },
   ];
 };

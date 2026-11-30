@@ -1,8 +1,8 @@
 "use client";
-import { FC } from "react";
-import { ScratchCard } from "./scratch-off";
 import Image from "next/image";
 import { useParams } from "next/navigation";
+import type { FC } from "react";
+import { ScratchCard } from "./scratch-off";
 
 const YugiohCard: FC<{ color?: string }> = ({ color }) => {
   const params = useParams();

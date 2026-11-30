@@ -10,6 +10,10 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Track the Node major the site builds on (publish.yaml), not the latest.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   # Keeps the workflows' actions ahead of GitHub retiring their Node runtimes.
   - package-ecosystem: github-actions

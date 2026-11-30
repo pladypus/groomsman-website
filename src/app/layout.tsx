@@ -3,7 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Booster Pack: Wedding Edition",
-  description: "Scratch off your card to reveal your place in the wedding party",
+  description:
+    "Scratch off your card to reveal your place in the wedding party",
 };
 
 export default function RootLayout({

@@ -6,13 +6,13 @@ away about 60% of it reveals the card, and sparkles fly as you scratch.
 
 ## Layout
 
-| Path | What it is |
-| --- | --- |
-| `src/app/page.tsx` | Home page ("See My Hand") that links to every card |
-| `src/app/[imageId]/page.tsx` | One card's page; `generateStaticParams` lists every card slug |
-| `src/components/yugioh-card.tsx` | Shows `public/<imageId>.jpeg` under the scratch-off |
-| `src/components/scratch-off.tsx` | Canvas scratch-off with the sparkle effect |
-| `public/*.jpeg` | Card images, 300×438, named after their slug |
+| Path                             | What it is                                                    |
+| -------------------------------- | ------------------------------------------------------------- |
+| `src/app/page.tsx`               | Home page ("See My Hand") that links to every card            |
+| `src/app/[imageId]/page.tsx`     | One card's page; `generateStaticParams` lists every card slug |
+| `src/components/yugioh-card.tsx` | Shows `public/<imageId>.jpeg` under the scratch-off           |
+| `src/components/scratch-off.tsx` | Canvas scratch-off with the sparkle effect                    |
+| `public/*.jpeg`                  | Card images, 300×438, named after their slug                  |
 
 ## Adding a card
 
